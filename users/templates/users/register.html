@@ -1,0 +1,39 @@
+{% extends 'myapp/base.html' %}
+
+{% block body %}
+<div class="flex flex-col justify-center items-center min-h-screen p-10">
+    <h1 class="font-bold">SignUp!</h1>
+    <form method="POST" class="shadow-lg space-y-6 p-10 w-96 bg-white">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+      <div class="bg-red-500 py-2 px-2 rounded-lg">
+        {% for error in form.non_field_errors %}
+        <p>{{error}}</p>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% for field in form  %}
+      <div>
+        <label for="">{{field.label}}</label>
+        <div class="border rounded p-2">{{field}}</div>
+      </div>
+      {% endfor %}
+      <div>
+        <h1>Minimum length: A password must contain at least 8 characters.</h1>
+      </div>
+      <div>
+        <h1>No common passwords: The password cannot be a commonly used one, like 123456 or password.</h1>
+      </div>
+      <div>
+        <h1>No numeric-only passwords: The password cannot consist solely of digits.</h1>
+      </div>
+      <div>
+        <h1>No user attribute similarity: The password cannot be too similar to the user's personal information, such as their username. 
+        </h1>
+      </div>
+      <button class="bg-blue-300 px-2 py-2  w-full rounded-lg ">Signup</button>
+    </form>    
+</div>
+{% endblock %}
+
+   
